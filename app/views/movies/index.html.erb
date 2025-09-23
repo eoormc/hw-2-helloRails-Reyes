@@ -1,16 +1,46 @@
 <p style="color: green"><%= notice %></p>
 
-<% content_for :title, "Movies" %>
+<%  content_for :title, "Movies" %>
 
 <h1>Movies</h1>
 
-<div id="movies">
-  <% @movies.each do |movie| %>
-    <%= render movie %>
-    <p>
-      <%= link_to "Show this movie", movie %>
-    </p>
-  <% end %>
-</div>
+<%
+=begin
+%>
+  <div id="movies">
+   <% @movies.each do |movie| %>
+      <%= render movie %>
+      <p>
+        <%= link_to "Show this movie", movie %>
+     </p>
+    <% end %>
+  </div> 
+<%
+=end 
+%>
 
-<%= link_to "New movie", new_movie_path %>
+
+  <table class = "test">
+    <thead>
+      <tr>
+        <th><%= sortC "title"%></th>
+        <th><%= sortC "rating"%></th>
+        <th><%= sortC "release_date"%></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @movies.each do |movies| %>
+        <tr>
+          <td><%= movies.title%></td>
+          <td><%= movies.rating%></td>
+          <td><%= movies.release_date%></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+    
+
+<p><%= link_to "New movie", new_movie_path %></p>
+
+
